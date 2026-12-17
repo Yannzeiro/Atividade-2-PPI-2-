@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Painel de gerenciamento de e-commerce">
+    <title>Commerce | Painel Administrativo</title>
+
+    <link rel="stylesheet" href="/public/style.css">
+    <script src="/public/script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <div>
+                    <h2>Commerce</h2>
+                    <span>Management System</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MENU PRINCIPAL</div>
+
+            <nav class="navigation">
+
+                <button class="nav-link active" data-section-target="inicio">
+                    <span>▦</span> Visão geral
+                </button>
+
+                <button class="nav-link" data-section-target="usuarios">
+                    <span>♙</span> Usuários
+                </button>
+
+                <button class="nav-link" data-section-target="produtos">
+                    <span>▣</span> Produtos
+                </button>
+
+                <button class="nav-link" data-section-target="pedidos">
+                    <span>▤</span> Pedidos
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator"></div>
+                <div>
+                    <strong>Sistema online</strong>
+                    <span>API local · Porta 8080</span>
+                </div>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <span class="breadcrumb">Workspace /</span>
+                    <strong id="page-title">Visão geral</strong>
+                </div>
+
+                <div class="user-info">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <span>Painel de controle</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+
+                <!-- INÍCIO -->
+
+                <section class="page active" id="inicio">
+
+                    <div class="welcome">
+                        <div>
+                            <span class="eyebrow">PAINEL ADMINISTRATIVO</span>
+                            <h1>Bem-vindo ao Commerce.</h1>
+                            <p>Gerencie usuários, produtos e pedidos em um só lugar.</p>
+                        </div>
+
+                        <div class="welcome-decoration">C</div>
+                    </div>
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Visão geral</h2>
+                            <p>Recursos disponíveis no sistema.</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <div class="stat-icon purple">♙</div>
+                            <span>Gerenciamento</span>
+                            <h3>Usuários</h3>
+                            <p>Consulte usuários e seus perfis.</p>
+                            <button data-go="usuarios">Acessar módulo →</button>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-icon green">▣</div>
+                            <span>Gerenciamento</span>
+                            <h3>Produtos</h3>
+                            <p>Consulte catálogo, promoções e categorias.</p>
+                            <button data-go="produtos">Acessar módulo →</button>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-icon orange">▤</div>
+                            <span>Gerenciamento</span>
+                            <h3>Pedidos</h3>
+                            <p>Consulte pedidos e seus respectivos status.</p>
+                            <button data-go="pedidos">Acessar módulo →</button>
+                        </article>
+
+                    </div>
+
+                    <div class="information-card">
+                        <div class="information-icon">i</div>
+                        <div>
+                            <h3>Sobre o sistema</h3>
+                            <p>
+                                Esta interface utiliza uma API desenvolvida em Node.js
+                                com Express. As consultas são organizadas em módulos
+                                independentes utilizando express.Router().
+                            </p>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- USUÁRIOS -->
+
+                <section class="page" id="usuarios">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">MÓDULO 01</span>
+                            <h1>Gerenciamento de usuários</h1>
+                            <p>Consulte informações e recursos de usuários.</p>
+                        </div>
+                    </div>
+
+                    <div class="action-grid">
+
+                        <article class="action-card">
+                            <div class="card-icon purple">♙</div>
+                            <h3>Listar usuários</h3>
+                            <p>Consultar a lista geral de usuários cadastrados.</p>
+
+                            <button class="primary-button"
+                                data-request="/usuarios"
+                                data-target="resultado-usuarios">
+                                Consultar usuários
+                            </button>
+                        </article>
+
+                        <article class="action-card">
+                            <div class="card-icon blue">◉</div>
+                            <h3>Perfil do usuário</h3>
+                            <p>Acessar o recurso de perfil do usuário logado.</p>
+
+                            <button class="primary-button"
+                                data-request="/usuarios/perfil"
+                                data-target="resultado-usuarios">
+                                Consultar perfil
+                            </button>
+                        </article>
+
+                        <article class="action-card">
+                            <div class="card-icon orange">⇥</div>
+                            <h3>Login</h3>
+                            <p>Consultar o endpoint destinado ao login.</p>
+
+                            <button class="primary-button"
+                                data-request="/usuarios/login"
+                                data-target="resultado-usuarios">
+                                Consultar login
+                            </button>
+                        </article>
+
+                    </div>
+
+                    <article class="form-card">
+                        <h3>Consultar usuário por ID</h3>
+                        <p>Informe o identificador do usuário que deseja consultar.</p>
+
+                        <form id="form-usuario">
+                            <label for="usuario-id">ID do usuário</label>
+
+                            <div class="input-group">
+                                <input type="text" id="usuario-id"
+                                    placeholder="Ex: 123" required>
+
+                                <button type="submit" class="primary-button">
+                                    Buscar usuário
+                                </button>
+                            </div>
+                        </form>
+                    </article>
+
+                    <div class="result-card">
+                        <div class="result-header">
+                            <h3>Resultado da consulta</h3>
+                            <span class="result-tag">API RESPONSE</span>
+                        </div>
+                        <pre id="resultado-usuarios">Aguardando consulta...</pre>
+                    </div>
+
+                </section>
+
+                <!-- PRODUTOS -->
+
+                <section class="page" id="produtos">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">MÓDULO 02</span>
+                            <h1>Gerenciamento de produtos</h1>
+                            <p>Explore o catálogo e os recursos de produtos.</p>
+                        </div>
+                    </div>
+
+                    <div class="action-grid">
+
+                        <article class="action-card">
+                            <div class="card-icon green">▣</div>
+                            <h3>Catálogo</h3>
+                            <p>Consultar os produtos disponíveis no sistema.</p>
+
+                            <button class="primary-button"
+                                data-request="/produtos"
+                                data-target="resultado-produtos">
+                                Consultar catálogo
+                            </button>
+                        </article>
+
+                        <article class="action-card">
+                            <div class="card-icon orange">%</div>
+                            <h3>Promoções</h3>
+                            <p>Consultar os produtos em promoção.</p>
+
+                            <button class="primary-button"
+                                data-request="/produtos/promocoes"
+                                data-target="resultado-produtos">
+                                Ver promoções
+                            </button>
+                        </article>
+
+                    </div>
+
+                    <article class="form-card">
+                        <h3>Filtrar por categoria</h3>
+                        <p>Digite o nome da categoria desejada.</p>
+
+                        <form id="form-categoria">
+                            <label for="categoria-nome">Nome da categoria</label>
+
+                            <div class="input-group">
+                                <input type="text" id="categoria-nome"
+                                    placeholder="Ex: informatica" required>
+
+                                <button type="submit" class="primary-button">
+                                    Filtrar produtos
+                                </button>
+                            </div>
+                        </form>
+                    </article>
+
+                    <div class="result-card">
+                        <div class="result-header">
+                            <h3>Resultado da consulta</h3>
+                            <span class="result-tag">API RESPONSE</span>
+                        </div>
+                        <pre id="resultado-produtos">Aguardando consulta...</pre>
+                    </div>
+
+                </section>
+
+                <!-- PEDIDOS -->
+
+                <section class="page" id="pedidos">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">MÓDULO 03</span>
+                            <h1>Gerenciamento de pedidos</h1>
+                            <p>Acompanhe os recursos de consulta de pedidos.</p>
+                        </div>
+                    </div>
+
+                    <div class="action-grid">
+
+                        <article class="action-card">
+                            <div class="card-icon blue">▤</div>
+                            <h3>Todos os pedidos</h3>
+                            <p>Consultar a lista geral de pedidos realizados.</p>
+
+                            <button class="primary-button"
+                                data-request="/pedidos"
+                                data-target="resultado-pedidos">
+                                Consultar pedidos
+                            </button>
+                        </article>
+
+                        <article class="action-card">
+                            <div class="card-icon purple">◷</div>
+                            <h3>Meus pedidos</h3>
+                            <p>Consultar o histórico de pedidos do cliente.</p>
+
+                            <button class="primary-button"
+                                data-request="/pedidos/meus-pedidos"
+                                data-target="resultado-pedidos">
+                                Ver histórico
+                            </button>
+                        </article>
+
+                    </div>
+
+                    <article class="form-card">
+                        <h3>Consultar status do pedido</h3>
+                        <p>Informe o código de identificação do pedido.</p>
+
+                        <form id="form-pedido">
+                            <label for="pedido-codigo">Código do pedido</label>
+
+                            <div class="input-group">
+                                <input type="text" id="pedido-codigo"
+                                    placeholder="Ex: PED-99" required>
+
+                                <button type="submit" class="primary-button">
+                                    Consultar status
+                                </button>
+                            </div>
+                        </form>
+                    </article>
+
+                    <div class="result-card">
+                        <div class="result-header">
+                            <h3>Resultado da consulta</h3>
+                            <span class="result-tag">API RESPONSE</span>
+                        </div>
+                        <pre id="resultado-pedidos">Aguardando consulta...</pre>
+                    </div>
+
+                </section>
+
+                <footer class="footer">
+                    <span>Commerce Management System</span>
+                    <span>Node.js + Express | 2026</span>
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
